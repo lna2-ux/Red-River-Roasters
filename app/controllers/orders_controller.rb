@@ -129,7 +129,7 @@ class OrdersController < ApplicationController
 
     Stripe::Checkout::Session.create(
       mode: "payment",
-      allowed_payment_method_types: ["card"],
+      allowed_payment_method_types: [ "card" ],
       customer_email: order.customer&.email,
       client_reference_id: order.id.to_s,
       line_items: [

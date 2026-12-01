@@ -77,7 +77,52 @@
         line-height: 1.45;
         color: #4a4a4a;
       }
+
+      /* Responsive layout refinements for 4.1.7 */
+      .table-responsive-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      @media screen and (max-width: 768px) {
+        .store-hero {
+          padding: 20px 16px;
+          margin-bottom: 18px;
+        }
+        .store-hero .title {
+          font-size: 1.65rem !important;
+        }
+        .section {
+          padding: 1.25rem 0.85rem;
+        }
+        .box {
+          padding: 1rem;
+        }
+        .button,
+        .input,
+        .select select,
+        .textarea {
+          font-size: 1rem;
+        }
+        .buttons .button {
+          width: 100%;
+          margin-bottom: 0.5rem;
+        }
+        .table td,
+        .table th {
+          padding: 0.55rem 0.45rem;
+          white-space: nowrap;
+        }
+      }
+
+      @media screen and (min-width: 769px) and (max-width: 1023px) {
+        .section {
+          padding: 1.75rem 1.25rem;
+        }
+      }
     </style>
+    <%= yield :head if content_for?(:head) %>
   </head>
   <body>
     <%= render "shared/navbar" %>
@@ -85,11 +130,26 @@
     <main class="section">
       <div class="container">
         <%= render "shared/flash" %>
-        <%= render "shared/breadcrumbs" if lookup_context.exists?("shared/breadcrumbs") %>
         <%= yield %>
       </div>
     </main>
 
     <%= render "shared/footer" %>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const burgers = document.querySelectorAll(".navbar-burger");
+        burgers.forEach(function (burger) {
+          burger.addEventListener("click", function () {
+            const targetId = burger.dataset.target;
+            const target = document.getElementById(targetId);
+            burger.classList.toggle("is-active");
+            if (target) {
+              target.classList.toggle("is-active");
+            }
+          });
+        });
+      });
+    </script>
   </body>
 </html>

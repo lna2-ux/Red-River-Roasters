@@ -1,3 +1,5 @@
+@use "sass:math";
+
 // 1. SCSS Variables
 $roast-dark: #2c1e16;
 $roast-espresso: #4a2c18;
@@ -11,7 +13,7 @@ $base-spacing: 12px;
 // 2. SCSS Inheritance (%placeholder)
 %card-surface {
   background-color: $card-bg;
-  border-radius: $base-spacing / 2; // 3. SCSS Operator
+  border-radius: math.div($base-spacing, 2); // 3. SCSS Operator
   box-shadow: 0 4px 14px rgba(44, 30, 22, 0.14);
   border: 1px solid rgba(44, 30, 22, 0.12);
 }
@@ -129,5 +131,61 @@ body {
     line-height: 1.45;
     color: $text-muted;
     margin-bottom: 0;
+  }
+}
+
+// Responsive table wrapper & screen-size adjustments (Bulma breakpoints)
+.table-responsive-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media screen and (max-width: 768px) {
+  .store-hero {
+    padding: ($base-spacing * 1.65) $base-spacing;
+    margin-bottom: $base-spacing * 1.5;
+
+    .title {
+      font-size: 1.65rem !important;
+    }
+
+    .subtitle {
+      font-size: 1.05rem !important;
+    }
+  }
+
+  .section {
+    padding: 1.25rem 0.85rem;
+  }
+
+  .box {
+    padding: 1rem;
+  }
+
+  .button,
+  .input,
+  .select select,
+  .textarea {
+    font-size: 1rem;
+  }
+
+  .buttons .button {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  .table {
+    td,
+    th {
+      padding: 0.55rem 0.45rem;
+      white-space: nowrap;
+    }
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1023px) {
+  .section {
+    padding: 1.75rem 1.25rem;
   }
 }

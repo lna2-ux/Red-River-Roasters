@@ -39,19 +39,19 @@ SitePage.find_or_create_by!(slug: "contact") do |page|
 end
 
 provinces_data = [
-  ["Manitoba", "MB", 0.05, 0.07, 0.0],
-  ["Ontario", "ON", 0.0, 0.0, 0.13],
-  ["British Columbia", "BC", 0.05, 0.07, 0.0],
-  ["Alberta", "AB", 0.05, 0.0, 0.0],
-  ["Saskatchewan", "SK", 0.05, 0.06, 0.0],
-  ["Quebec", "QC", 0.05, 0.09975, 0.0],
-  ["Nova Scotia", "NS", 0.0, 0.0, 0.15],
-  ["New Brunswick", "NB", 0.0, 0.0, 0.15],
-  ["Newfoundland and Labrador", "NL", 0.0, 0.0, 0.15],
-  ["Prince Edward Island", "PE", 0.0, 0.0, 0.15],
-  ["Northwest Territories", "NT", 0.05, 0.0, 0.0],
-  ["Nunavut", "NU", 0.05, 0.0, 0.0],
-  ["Yukon", "YT", 0.05, 0.0, 0.0]
+  [ "Manitoba", "MB", 0.05, 0.07, 0.0 ],
+  [ "Ontario", "ON", 0.0, 0.0, 0.13 ],
+  [ "British Columbia", "BC", 0.05, 0.07, 0.0 ],
+  [ "Alberta", "AB", 0.05, 0.0, 0.0 ],
+  [ "Saskatchewan", "SK", 0.05, 0.06, 0.0 ],
+  [ "Quebec", "QC", 0.05, 0.09975, 0.0 ],
+  [ "Nova Scotia", "NS", 0.0, 0.0, 0.15 ],
+  [ "New Brunswick", "NB", 0.0, 0.0, 0.15 ],
+  [ "Newfoundland and Labrador", "NL", 0.0, 0.0, 0.15 ],
+  [ "Prince Edward Island", "PE", 0.0, 0.0, 0.15 ],
+  [ "Northwest Territories", "NT", 0.05, 0.0, 0.0 ],
+  [ "Nunavut", "NU", 0.05, 0.0, 0.0 ],
+  [ "Yukon", "YT", 0.05, 0.0, 0.0 ]
 ]
 
 provinces_data.each do |name, abbr, gst, pst, hst|
@@ -67,7 +67,7 @@ origins = [
   "Ethiopia Yirgacheffe", "Colombia Huila", "Guatemala Antigua", "Kenya Nyeri",
   "Sumatra Mandheling", "Brazil Cerrado", "Costa Rica Tarrazu", "Peru Chanchamayo"
 ]
-roasts = ["Light Roast", "Medium Roast", "City+ Roast", "Dark Espresso Roast", "Decaf Swiss Water"]
+roasts = [ "Light Roast", "Medium Roast", "City+ Roast", "Dark Espresso Roast", "Decaf Swiss Water" ]
 
 105.times do |i|
   primary_category = categories[i % categories.size]
