@@ -1,6 +1,7 @@
 class Product < ApplicationRecord
   has_many :categorizations, dependent: :destroy
   has_many :categories, through: :categorizations
+  has_one_attached :image
 
   validates :name, presence: true, length: { minimum: 2, maximum: 120 }
   validates :sku, presence: true, uniqueness: true
@@ -13,15 +14,33 @@ class Product < ApplicationRecord
   scope :active, -> { where(is_active: true) }
   scope :on_sale, -> { where(on_sale: true) }
   scope :newly_added, -> { where("products.created_at >= ?", 3.days.ago) }
-  scope :recently_updated, -> {
+  scope :recently_updated, lambda {
     where("products.updated_at >= ? AND products.created_at < ?", 3.days.ago, 3.days.ago)
   }
+
+  def thumb_image
+    return unless image.attached?
+
+    image.variant(resize_to_fill: [ 160, 160 ]).processed
+  end
+
+  def card_image
+    return unless image.attached?
+
+    image.variant(resize_to_fill: [ 400, 300 ]).processed
+  end
+
+  def detail_image
+    return unless image.attached?
+
+    image.variant(resize_to_limit: [ 800, 800 ]).processed
+  end
 
   def self.ransackable_attributes(_auth_object = nil)
     %w[id name sku description price stock_quantity is_active on_sale created_at updated_at]
   end
 
   def self.ransackable_associations(_auth_object = nil)
-    %w[categorizations categories]
+    %w[categorizations categories image_attachment image_blob]
   end
 end

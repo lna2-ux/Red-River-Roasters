@@ -7,54 +7,64 @@
 <%= render "shared/breadcrumbs", trail: trail %>
 
 <article class="box product-detail">
-  <div class="product-detail__info">
-    <div class="tags mb-2">
-      <span class="tag is-dark">SKU: <%= @product.sku %></span>
-      <% if @product.on_sale? %>
-        <span class="tag is-danger">On Sale</span>
-      <% end %>
-      <% if @product.stock_quantity.to_i > 0 %>
-        <span class="tag is-success is-light">In stock: <%= @product.stock_quantity %> units</span>
-      <% else %>
-        <span class="tag is-warning is-light">Out of stock</span>
-      <% end %>
-    </div>
-
-    <h1 class="title is-2"><%= @product.name %></h1>
-    <p class="title is-4 has-text-primary"><%= number_to_currency(@product.price) %></p>
-
-    <div class="content is-medium product-description">
-      <%= simple_format(@product.description.to_s) %>
-    </div>
-
-    <% if @product.categories.any? %>
-      <div class="field is-grouped is-grouped-multiline mb-4 product-categories">
-        <div class="control">
-          <span class="has-text-weight-semibold">Categories:</span>
-        </div>
-        <% @product.categories.each do |cat| %>
-          <div class="control">
-            <%= link_to cat.name, category_path(cat), class: "tag is-link is-light category-chip" %>
-          </div>
-        <% end %>
+  <div class="columns is-variable is-6">
+    <% if @product.image.attached? %>
+      <div class="column is-5 product-detail__media">
+        <figure class="image is-4by3">
+          <%= image_tag url_for(@product.detail_image || @product.image), alt: @product.name %>
+        </figure>
       </div>
     <% end %>
 
-    <% if @product.stock_quantity.to_i > 0 %>
-      <%= form_with url: add_cart_item_path, method: :post, local: true, html: { class: "add-to-cart-form mt-4" } do %>
-        <%= hidden_field_tag :product_id, @product.id %>
+    <div class="column product-detail__info">
+      <div class="tags mb-2">
+        <span class="tag is-dark">SKU: <%= @product.sku %></span>
+        <% if @product.on_sale? %>
+          <span class="tag is-danger">On Sale</span>
+        <% end %>
+        <% if @product.stock_quantity.to_i > 0 %>
+          <span class="tag is-success is-light">In stock: <%= @product.stock_quantity %> units</span>
+        <% else %>
+          <span class="tag is-warning is-light">Out of stock</span>
+        <% end %>
+      </div>
 
-        <div class="field is-grouped is-align-items-end">
+      <h1 class="title is-2"><%= @product.name %></h1>
+      <p class="title is-4 has-text-primary"><%= number_to_currency(@product.price) %></p>
+
+      <div class="content is-medium product-description">
+        <%= simple_format(@product.description.to_s) %>
+      </div>
+
+      <% if @product.categories.any? %>
+        <div class="field is-grouped is-grouped-multiline mb-4 product-categories">
           <div class="control">
-            <%= label_tag :quantity, "Quantity", class: "label" %>
-            <%= number_field_tag :quantity, 1, min: 1, max: [@product.stock_quantity.to_i, 99].max, id: "quantity", class: "input qty-input" %>
+            <span class="has-text-weight-semibold">Categories:</span>
           </div>
-          <div class="control">
-            <%= submit_tag "Add to Cart", class: "button is-warning btn--primary" %>
-          </div>
+          <% @product.categories.each do |cat| %>
+            <div class="control">
+              <%= link_to cat.name, category_path(cat), class: "tag is-link is-light category-chip" %>
+            </div>
+          <% end %>
         </div>
       <% end %>
-    <% end %>
+
+      <% if @product.stock_quantity.to_i > 0 %>
+        <%= form_with url: add_cart_item_path, method: :post, local: true, html: { class: "add-to-cart-form mt-4" } do %>
+          <%= hidden_field_tag :product_id, @product.id %>
+
+          <div class="field is-grouped is-align-items-end">
+            <div class="control">
+              <%= label_tag :quantity, "Quantity", class: "label" %>
+              <%= number_field_tag :quantity, 1, min: 1, max: [@product.stock_quantity.to_i, 99].max, id: "quantity", class: "input qty-input" %>
+            </div>
+            <div class="control">
+              <%= submit_tag "Add to Cart", class: "button is-warning btn--primary" %>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
   </div>
 </article>
 

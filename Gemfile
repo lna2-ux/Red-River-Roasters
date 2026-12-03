@@ -67,3 +67,5 @@ gem "kaminari", "~> 1.3"
 gem "faker", "~> 3.6"
 gem "sassc-rails", "~> 2.1"
 gem "stripe"
+
+gem "thor", "~> 1.3.0"
