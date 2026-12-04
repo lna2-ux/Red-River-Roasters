@@ -69,3 +69,5 @@ gem "sassc-rails", "~> 2.1"
 gem "stripe"
 
 gem "thor", "~> 1.3.0"
+
+gem "image_processing", "~> 1.2"
